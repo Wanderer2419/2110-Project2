@@ -3,6 +3,7 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <queue>
 
 static string trim(const string& s) {
     size_t b = s.find_first_not_of(" \t\r\n");
@@ -118,4 +119,52 @@ void DepartmentTree::displayHierarchy() const {
 
 void DepartmentTree::displayPreorder() const {
     cout << (root ? "Preorder: " + preorder(root) + "\n" : "No departments are loaded.\n");
+}
+
+
+string DepartmentTree::postorder(const DepartmentNode* n) {
+    string s;
+    for (size_t i = 0; i < n->children.size(); i++) s += postorder(n->children[i]) + " -> ";
+    return s + n->name;
+}
+
+
+void DepartmentTree::displayPostorder() const {
+    cout << (root ? "Postorder: " + postorder(root) + "\n" : "No departments are loaded.\n");
+}
+
+
+void DepartmentTree::displayLevelOrder() const {
+    if (root == NULL) {
+        cout << "No departments are loaded.\n";
+        return;
+    }
+    queue<const DepartmentNode*> q;
+    q.push(root);
+    string s;
+    while (!q.empty()) {
+        const DepartmentNode* n = q.front();
+        q.pop();
+        s += (s.empty() ? "" : " -> ") + n->name;
+        for (size_t i = 0; i < n->children.size(); i++) q.push(n->children[i]);
+    }
+    cout << "Level-order: " << s << "\n";
+}
+
+void DepartmentTree::countNodes(const DepartmentNode* n, int depth, int& total, int& leaves, int& height) {
+    total++;
+    if (n->children.empty()) leaves++;
+    if (depth > height) height = depth;
+    for (size_t i = 0; i < n->children.size(); i++) countNodes(n->children[i], depth + 1, total, leaves, height);
+}
+
+
+void DepartmentTree::displayStatistics() const {
+    if (root == NULL) {
+        cout << "No departments are loaded.\nTotal departments: 0\nLeaf departments: 0\nTree height: N/A\n";
+        return;
+    }
+    int total = 0, leaves = 0, height = 0;
+    countNodes(root, 0, total, leaves, height);
+    cout << "Total departments: " << total << "\nLeaf departments: " << leaves << "\nTree height: " << height << "\n";
 }
