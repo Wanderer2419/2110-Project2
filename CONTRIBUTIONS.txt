@@ -28,6 +28,7 @@ Aiden Does:
 One bug fixed: Fixed an issue where the Graphing function used to display the reachability from a starting node would just display all of the nodes in graph system.
 
 Dylan Allen:
-- 
-- Reflections:
-
+ - Department tree header and source files including add, search, hierarchy display, and the preorder, postorder, and level-order traversals
+- departments.txt loading function and department statistics, both within DepartmentTree.h/.cpp
+- Reflections:  I wrote the department tree, including loading departments.txt, add and search, and the preorder, postorder, and level-order displays and statistics, and I reviewed how main.cpp uses it.
+ 
