@@ -145,15 +145,15 @@ int main(int argc, char* argv[]) {
                 break;
             
             case 13:
-                // postoder traversal
+                departments.displayPostorder();
                 break;
             
             case 14:
-                // level-order traversal
+                departments.displayLevelOrder();
                 break;
             
             case 15:
-                // department statistics
+                departments.displayStatistics();
                 break;
             
             case 16:
