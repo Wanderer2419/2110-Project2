@@ -12,6 +12,9 @@ private:
     // Hash table: vector of linked lists
     std::vector<std::list<Facility>> table;
 
+    // Store Facilitites in original file order
+    std::vector<Facility> facilities;
+
     // The Number of facilities
     size_t count;
 
@@ -31,12 +34,22 @@ public:
     // Search by facility ID
     const Facility* searchByID(const std::string& id) const;
 
+    // Search by facility name
+    void searchByName(const std::string& name) const;
+
+    // Search by facility category
+    void searchByCategory(const std::string& category) const;
+
     // Statistics
     size_t size() const;
     size_t collisionCount() const;
+    size_t capacity() const;
 
     // Display stored facilities
     void displayAll() const;
+
+    // Generate facility category report
+    void generateCategoryReport() const;
 };
 
 // Functions
