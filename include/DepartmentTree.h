@@ -33,13 +33,19 @@ public:
     void searchFromMenu() const;
     void displaySearch(const string& name) const;  
     void displayHierarchy() const;                 
-    void displayPreorder() const;                  
+    void displayPreorder() const; 
+    void displayPostorder() const;
+    void displayLevelOrder() const;
+    void displayStatistics() const;
+
 
 private:
     DepartmentNode* root;
     static DepartmentNode* findIn(DepartmentNode* n, const string& name);
     static string indented(const DepartmentNode* n, int depth);
     static string preorder(const DepartmentNode* n);
+    static string postorder(const DepartmentNode* n);
+    static void countNodes(const DepartmentNode* n, int depth, int& total, int& leaves, int& height);
 
     DepartmentTree(const DepartmentTree&);
     DepartmentTree& operator=(const DepartmentTree&);
