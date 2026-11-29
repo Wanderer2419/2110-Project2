@@ -94,30 +94,44 @@ int main(int argc, char* argv[]) {
                 break;
             }
             
-            case 3:
+            case 3: {
                 // Search facility name
+                std::string name;
+
+                std::cout << "Enter facility name: ";
+                std::getline(std::cin, name);
+
+                ht.searchByName(name);
+
                 break;
+            }
             
-            case 4:
+            case 4: {
                 // Search facility category
+                std::string category;
+
+                std::cout << "Enter facility category: ";
+                std::getline(std::cin, category);
+
+                ht.searchByCategory(category);
                 break;
-            
-            case 5:
+            }
+            case 5: {
                 graph.displayCampusGraph();
                 break;
-            
-            case 6:
+            }
+            case 6: {
                 graph.displayGraphInfo();
                 break;
-            
-            case 7:
+            }
+            case 7: {
                 cin.ignore();
                 cout << "Enter the building to start the BFS algorithm from: " << endl;
                 getline(cin, startingBuilding);
                 graph.displayReachability(startingBuilding);
                 break;
-            
-            case 8:
+            }
+            case 8:   {
                 // campus graph paths (BFS)
                 cin.ignore();
                 cout << "Enter the building where BFS pathing will start: " << endl;
@@ -127,48 +141,49 @@ int main(int argc, char* argv[]) {
                 cout << endl;
                 graph.shortestPath(startingBuilding, endingBuilding);
                 break;
-            
-            case 9:
+            }
+            case 9:  {
                 departments.addFromMenu();
                 break;
-            
-            case 10:
+            }
+            case 10: {
                 departments.searchFromMenu();
                 break;
-            
-            case 11:
+            }
+            case 11: {
                 departments.displayHierarchy();
                 break;
-            
-            case 12:
+            }
+            case 12: {
                 departments.displayPreorder();
                 break;
-            
-            case 13:
+            }
+            case 13: {
                 departments.displayPostorder();
                 break;
-            
-            case 14:
+            }
+            case 14: {
                 departments.displayLevelOrder();
                 break;
-            
-            case 15:
+            }
+            case 15: {
                 departments.displayStatistics();
                 break;
-            
-            case 16:
+            }
+            case 16: {
                 // facility category report
+                ht.generateCategoryReport();
                 break;
-            
-            case 17:
+            }
+            case 17: {
                 // graph connectivity report
                 graph.connectivityReport();
                 break;
-            
-            case 18:
+            }
+            case 18: {
                 cout << "Exiting program...\n";
                 break;
-            
+            }
             default:
                 cout << "Invalid choice!\n";
 

@@ -13,6 +13,12 @@ Sushant Lama:
 - Facility header and source files
 - facilities.txt loading function within FacilityLoader.h/.cpp
 - Reflections:
+  I implemented the Facility class, Hash Table. and FacilityLoader to store, load, and manage campus facility records.
+  I also implemented searching facilities by ID, name and category. I revieweed the hash function, collision handling, 
+  duplicate ID checking and integration with the main program.
+
+  While integrating the search function into main.cpp, I encountered a compilation error because variables were declared 
+  inside switch cases without curly braces. Also, the ID checking where I have to make sure for each situation. 
 
 
 Aiden Does:
