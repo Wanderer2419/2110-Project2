@@ -53,7 +53,7 @@ public:
 };
 
 // Functions
-std::string normalizeID(std::string id);
+std::string normalizeIDhash(std::string id);
 bool isValidID(const std::string& id);
 
 #endif
