@@ -32,10 +32,11 @@ public:
     void addFromMenu();
     void searchFromMenu() const; 
     void displayHierarchy() const;                 
-    void displayPreorder() const;
+    void displayPreorder() const; 
     void displayPostorder() const;
     void displayLevelOrder() const;
     void displayStatistics() const;
+
 
 private:
     DepartmentNode* root;

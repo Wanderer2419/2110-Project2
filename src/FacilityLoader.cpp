@@ -55,20 +55,5 @@ bool loadFacilities(const std::string& filename, HashTable& ht) {
     return true;
 }
 
-std::string normalizeID(std::string id) {
 
-    // Convert lowercase letters to uppercase
-    for (char& ch : id) {
-        ch = static_cast<char>(
-            std::toupper(static_cast<unsigned char>(ch))
-        );
-    }
-
-    // Add F if only three digits were entered
-    if (id.length() == 3) {
-        id = "F" + id;
-    }
-
-    return id;
-}
 
