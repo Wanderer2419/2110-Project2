@@ -30,7 +30,7 @@ static std::string normalizeText(std::string text) {
 }
 
 // Normalize facility ID
-std::string normalizeID(std::string id) {
+std::string normalizeIDhash(std::string id) {
     id = trimText(id);
 
     for (char& ch : id) {
@@ -79,7 +79,7 @@ size_t HashTable::hashFunction(const std::string& id) const {
 bool HashTable::insert(const Facility& facility) {
 
     // Normalize and validate facility ID
-    std::string id = normalizeID(facility.getID());
+    std::string id = normalizeIDhash(facility.getID());
 
     if (!isValidID(id)) {
         return false;
@@ -145,7 +145,7 @@ const Facility* HashTable::searchByID(
     const std::string& id
 ) const {
 
-    std::string normalizedID = normalizeID(id);
+    std::string normalizedID = normalizeIDhash(id);
 
     if (!isValidID(normalizedID)) {
         return nullptr;

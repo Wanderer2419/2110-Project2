@@ -11,17 +11,18 @@ using namespace std;
 
 int main(int argc, char* argv[]) {
 
-    string dataDirectory;
-    cout << "Number of command line arguments = " + to_string(argc) << endl;
-// This causes segmentation: Core dump ______________
-/*    if (argc >= 2) {
-        cout << "Too many command line arguments: Using data/ as data directory." << endl;
-        dataDirectory = "data";
-    } else {
-        dataDirectory = argv[1];
-    }*/
+    // Default data directory
+    string dataDirectory = "data";
 
-    dataDirectory = "data";
+    // Handle command-line arguments
+    if (argc == 2) {
+        dataDirectory = argv[1];
+    }
+    else if (argc > 2) {
+        cout << "Too many arguments. Using data/." << endl;
+    }
+
+    cout << "Data directory: " << dataDirectory << endl;
 
     HashTable ht;
     CampusGraph graph;
@@ -29,12 +30,15 @@ int main(int argc, char* argv[]) {
     string endingBuilding;
     DepartmentTree departments;
 
-    // Load facilities from file
-    if(!loadFacilities("data/facilities.txt", ht)) {
-        return 1;
-    }
+    // Load buildings and connections
     graph.loadFiles(dataDirectory);
+
+    // Load facilities
+    loadFacilities(dataDirectory + "/facilities.txt", ht);
+
+    // Load departments
     departments.loadFromFile(dataDirectory);
+
 
     int choice = 0;
 
@@ -99,7 +103,7 @@ int main(int argc, char* argv[]) {
                 std::string name;
 
                 std::cout << "Enter facility name: ";
-                std::getline(std::cin, name);
+                std::getline(std::cin >> std::ws, name);
 
                 ht.searchByName(name);
 
@@ -111,7 +115,7 @@ int main(int argc, char* argv[]) {
                 std::string category;
 
                 std::cout << "Enter facility category: ";
-                std::getline(std::cin, category);
+                std::getline(std::cin >> std::ws, category);
 
                 ht.searchByCategory(category);
                 break;

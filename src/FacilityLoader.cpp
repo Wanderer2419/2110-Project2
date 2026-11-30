@@ -29,7 +29,7 @@ bool loadFacilities(const std::string& filename, HashTable& ht) {
         if(!id.empty() && !name.empty() && !building.empty() && !category.empty()) {
 
             // Normalize the Facility ID
-            id = normalizeID(id);
+            id = normalizeIDhash(id);
 
             // Check if ID is valid
             if(!isValidID(id)) {
