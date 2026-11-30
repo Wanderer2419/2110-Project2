@@ -1,3 +1,334 @@
 ### Needs work
 
 Test Results document:
+Testing scope: Milestone 1 and Final requirements, Section 10, plus command-line argument checks (NFR-10).
+Testing status: The team reports that all required tests were run successfully after the fixes described below. Actual results are summarized from that confirmation; exact console logs, custom dataset contents and individual measured values were not supplied.
+
+Test Number: 01
+Description: Valid records
+Input: Original data/ files
+Expected Result: Valid records accepted and load summaries displayed.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 02
+Description: Blank lines and comments
+Input: Blank lines and lines beginning with #
+Expected Result: Lines ignored.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 03
+Description: Malformed records
+Input: Records with too few or too many fields
+Expected Result: Records rejected with warnings.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 04
+Description: Missing file
+Input: Dataset with a missing input file
+Expected Result: Error reported; program continues.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 05
+Description: Duplicate building names
+Input: Building names differing only in case
+Expected Result: Later duplicate rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 06
+Description: Duplicate facility IDs
+Input: Same ID with different capitalization
+Expected Result: First accepted record retained.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 07
+Description: Unknown building references
+Input: Connections and facilities referencing unknown buildings
+Expected Result: Invalid records rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 08
+Description: Duplicate and reversed connections
+Input: Repeated edge and reversed edge
+Expected Result: Connection counted only once.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 09
+Description: Unknown department parent
+Input: Department referencing unknown parent
+Expected Result: Record rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 10
+Description: Empty files
+Input: Empty input files
+Expected Result: Empty structures handled without crashing.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 11
+Description: Empty required fields
+Input: Records containing blank required fields
+Expected Result: Invalid records rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 12
+Description: Self-connections
+Input: Connection from a building to itself
+Expected Result: Connection rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 13
+Description: Duplicate departments
+Input: Names differing only in capitalization
+Expected Result: Later duplicate rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 14
+Description: Windows line endings
+Input: CRLF input file
+Expected Result: Records parsed correctly.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 15
+Description: Whitespace and lowercase ID
+Input: Outer whitespace and lowercase facility ID
+Expected Result: Fields trimmed and ID normalized.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 16
+Description: Embedded #
+Input: Facility name containing #
+Expected Result: Name retained; record not treated as comment.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 17
+Description: Valid and lowercase ID searches
+Input: F004 and f004
+Expected Result: Both return the same facility.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 18
+Description: Invalid and missing ID searches
+Input: 004 and F999
+Expected Result: Invalid format and not-found outcomes distinguished.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 19
+Description: Hash collision
+Input: Custom collision dataset with distinct IDs mapping to one bucket
+Expected Result: Both entries retained; collision diagnostic increases.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 20
+Description: Duplicate after collision
+Input: Repeat an existing ID in collision dataset
+Expected Result: Duplicate rejected; collision count unchanged.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 21
+Description: Duplicate facility names
+Input: Room 101
+Expected Result: Both matching records displayed in file order.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 22
+Description: Name search
+Input: Matching, uppercase and nonexistent names
+Expected Result: Exact case-insensitive matches and correct counts.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 23
+Description: Category search
+Input: Matching, uppercase and nonexistent categories
+Expected Result: Case-insensitive matches and correct counts.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 24
+Description: Connected BFS
+Input: Library
+Expected Result: Correct reachability order, distances and count.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 25
+Description: Isolated BFS
+Input: Observatory
+Expected Result: Only starting building reachable.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 26
+Description: Unknown BFS start
+Input: Unknown building
+Expected Result: Error reported; menu remains available.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 27
+Description: Multiple components
+Input: Sample graph
+Expected Result: Disconnected components handled correctly.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 28
+Description: Shortest path to same building
+Input: Library to Library
+Expected Result: Zero connections.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 29
+Description: Unknown shortest-path endpoints
+Input: Unknown start; unknown destination
+Expected Result: Appropriate error for each.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 30
+Description: Disconnected shortest path
+Input: Library to Observatory
+Expected Result: No path reported.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 31
+Description: Equal shortest routes
+Input: Library to Gym; custom tie dataset
+Expected Result: Neighbor order determines chosen route.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 32
+Description: Empty and root-only tree
+Input: Empty tree; add root
+Expected Result: Root added without parent prompt; root-only tree works.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 33
+Description: Department searches
+Input: Root, non-root and missing department
+Expected Result: Correct details or not-found message.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 34
+Description: Invalid department additions
+Input: Unknown parent and duplicate name
+Expected Result: Invalid additions rejected.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 35
+Description: Preorder traversal
+Input: Sample department tree
+Expected Result: Correct preorder hierarchy.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 36
+Description: Menu input recovery
+Input: Invalid numbers, text, blank input, names with spaces; repeat after errors
+Expected Result: Input handled and menu remains usable.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 37
+Description: Postorder and level-order
+Input: Sample department tree
+Expected Result: Correct traversal orders.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 38
+Description: Department statistics
+Input: Empty, root-only and sample trees
+Expected Result: Correct counts, leaves and height for each.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 39
+Description: Category report
+Input: Sample data and mixed-case categories
+Expected Result: Correct grouped counts and percentages.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 40
+Description: Empty category report
+Input: No facilities
+Expected Result: Clear empty message; no division by zero.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 41
+Description: Connectivity report
+Input: Isolated building and highest-degree tie
+Expected Result: Correct components, isolated buildings and tied highest degree.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 42
+Description: Default argument
+Input: ./campus
+Expected Result: Loads data/ by default.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 43
+Description: Custom directory argument
+Input: ./campus <custom-data-directory>
+Expected Result: Loads files from supplied directory.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+Test Number: 44
+Description: Missing directory argument
+Input: ./campus unknown
+Expected Result: Reports missing files and continues.
+Actual Result: Expected behavior observed, as reported by the team.
+Status: PASS
+
+ISSUES FOUND AND FIXED DURING TESTING
+
+Issue 1: Department tree file loading
+Initial result: FAIL. Dylan's tree module had a file-loading issue because the filename was not included in the path.
+Fix: Dylan added the filename to the file path.
+Retest: PASS (team-reported).
+
+Issue 2: Conflicting function names
+Initial result: FAIL. Sushant's and Dylan's modules contained conflicting function names, causing an error when integrating the project.
+Fix: The team resolved the function-name conflict.
+Retest: PASS (team-reported).
+
+Issue 3: Command-line arguments
+Initial result: FAIL. The program had an issue handling the optional data-directory argument.
+Fix: The argument condition was corrected and the selected directory was passed to the file loaders.
+Retest: PASS (team-reported).
+
+FINAL SUMMARY
+44 test groups recorded as PASS based on team confirmation after fixes. Three development issues were identified and resolved.
+CELL compilation and execution: Not separately confirmed; verify before submission.
