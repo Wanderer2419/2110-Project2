@@ -25,7 +25,9 @@ Aiden Does:
 - Campus Graphing system header and source files including BFS search and path finding, as well as the graphing connectivity report
 - buildings.txt and connections.txt loading functions within CampusGraph.h/.cpp
 - Reflections: 
-One bug fixed: Fixed an issue where the Graphing function used to display the reachability from a starting node would just display all of the nodes in graph system.
+  I worked on the campus graphing, as well as the file loading for the graph nodes and graph connections.
+  I also reviewed code over the graping system, the main functions, as well as the department tree system to understand how it works.
+  Finally I found a bug during the Milestone 1 compilation that caused the BFS search to display the whole campus graph. I fixed it the following morning and it correctly displays the BFS search now.
 
 Dylan Allen:
  - Department tree header and source files including add, search, hierarchy display, and the preorder, postorder, and level-order traversals
